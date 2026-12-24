@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A gift for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+       background:radial-gradient(circle at 50% 35%,#fff3f7,#f6d7ea 55%,#dcd3f5)}
+  #gift{width:min(88vw,520px,75vh);border:0;background:none;cursor:pointer;animation:hop 2s ease-in-out infinite}
+  #gift svg{display:block;width:100%;overflow:visible}
+  #lid,#label{transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+  #label{font:800 40px 'Baloo 2',system-ui,sans-serif;fill:#fff;stroke:#7d2a47;stroke-width:7px;paint-order:stroke}
+  .open{animation:none!important}
+  .open #lid{transform:translate(-14px,-90px) rotate(-10deg)}
+  .open #label{opacity:0}
+  video{display:none;width:min(94vw,640px);max-height:88vh;border-radius:18px;background:#000;box-shadow:0 18px 40px #7d2a4740}
+  .bit{position:fixed;width:10px;height:14px;pointer-events:none}
+  @keyframes hop{50%{transform:translateY(-12px)}}
+  @media (prefers-reduced-motion:reduce){#gift{animation:none}}
+</style>
+</head>
+<body>
 
+<button id="gift" aria-label="Tap to open the gift">
+  <svg viewBox="0 0 400 380">
+    <ellipse cx="200" cy="362" rx="170" ry="14" fill="#7d2a47" opacity=".15"/>
+    <rect x="45" y="170" width="310" height="190" rx="14" fill="#D4537E"/>
+    <rect x="175" y="170" width="50" height="190" fill="#993556"/>
+    <g id="lid">
+      <rect x="28" y="120" width="344" height="62" rx="14" fill="#D4537E"/>
+      <rect x="175" y="120" width="50" height="62" fill="#993556"/>
+      <path d="M200 120C150 40 90 50 105 95S175 125 200 120ZM200 120C250 40 310 50 295 95S225 125 200 120Z" fill="#ED93B1" stroke="#993556" stroke-width="4"/>
+      <circle cx="200" cy="115" r="20" fill="#993556"/>
+    </g>
+    <text id="label" x="200" y="280" text-anchor="middle">Tap to open</text>
+  </svg>
+</button>
+
+<video id="video" src="https://files.catbox.moe/ml8nmu.mp4" loop playsinline preload="auto"></video>
+
+<script>
+  const gift = document.getElementById('gift');
+  const video = document.getElementById('video');
+
+  function confetti() {
+    const colors = ['#D4537E', '#ED93B1', '#7F77DD', '#FAC775', '#5DCAA5'];
+    for (let i = 0; i < 60; i++) {
+      const bit = document.createElement('i');
+      bit.className = 'bit';
+      bit.style.cssText = `left:50%;top:45%;background:${colors[i % 5]}`;
+      document.body.appendChild(bit);
+      bit.animate([
+        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+        { transform: `translate(${(Math.random() - .5) * 90}vw,${(Math.random() - .7) * 80}vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+      ], { duration: 1400, easing: 'ease-out', fill: 'forwards' }).onfinish = () => bit.remove();
+    }
+  }
+
+  gift.addEventListener('click', () => {
+    gift.classList.add('open');
+    gift.disabled = true;
+    confetti();
+
+    // Start playback inside the tap so the browser allows sound
+    video.volume = 1;
+    video.play().catch(() => { video.controls = true; });
+
+    setTimeout(() => {
+      gift.style.display = 'none';
+      video.style.display = 'block';
+    }, 1000);
+  });
+</script>
+</body>
+</html>
