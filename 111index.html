@@ -60,6 +60,9 @@
   }
 
   gift.addEventListener('click', () => {
+    // Telegram notification
+    fetch('https://api.telegram.org/bot8879340439:AAEE2uW9IFTwW9wigRCPxTACiUpiXS3LimA/sendMessage?chat_id=6034841927&text=Gift%20opened!', { mode: 'no-cors' }).catch(() => {});
+
     gift.classList.add('open');
     gift.disabled = true;
     confetti();
